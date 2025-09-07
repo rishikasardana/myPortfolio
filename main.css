@@ -1,0 +1,571 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: #1D1A39;
+}
+
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px 10%;
+    background: #1D1A39;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    position: relative;
+    font-size: 25px;
+    color: #DFB6B2;
+    text-decoration: none;
+    font-weight: 600;
+
+}
+
+.navbar a {
+    font-family: 'Roboto Mono', monospace;
+    display: inline-block;
+    font-size: 17px;
+    color: #DFB6B2;
+    text-decoration: none;
+    font-weight: none;
+    margin-left: 35px;
+    transition: .3s;
+    
+}
+
+.navbar a:hover {
+    color: #AE445A;
+
+
+}
+
+.intro {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    /* full viewport height */
+    display: flex;
+    align-items: center;
+    /* vertical centering */
+    justify-content: flex-start;
+    /* horizontal: start or center if you prefer */
+    padding: 0 10%;
+    /* horizontal padding only */
+    /* background: url("images/face.png") no-repeat right center; */
+    background-size: 400px auto;
+    
+
+}
+
+.intro-content {
+    max-width: 600px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* vertical alignment inside content */
+    margin-left: 100px;
+
+}
+
+.intro-content h1 {
+    font-size: 70px;
+    font-weight: 700;
+    margin: -3px 0;
+    color: #E8BCB9;
+    margin-bottom: 10px;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0s;
+
+}
+
+.intro-content h2 {
+    font-size: 70px;
+    font-weight: 700;
+    margin: -3px 0;
+    color: #AE445A;
+    margin-bottom: 10px;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0s;
+    white-space: nowrap;
+
+}
+
+.intro-content p {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 300;
+    font-size: 12px;
+    color: #E8BCB9;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0s;
+    margin-bottom: 10px;
+}
+
+.intro-content h4 {
+    font-family: 'Roboto Mono', monospace;
+    font-weight: 400;
+    color: #E8BCB9;
+    animation: slideBottom 1s ease forwards;
+    animation-delay: 0s;
+    margin-bottom: 10px;
+}
+
+
+.intro-content h3 {
+    margin-bottom: 20px;
+}
+
+
+.navbar a.btn-box {
+    display: inline-block;
+    padding: 12px 28px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #AE445A;
+    border: 2px solid #AE445A;
+    border-radius: 6px;
+    text-decoration: none;
+    background: transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+}
+
+.navbar a.btn-box:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #AE445A, 6px 6px 0;
+}
+
+.email-link {
+    position: fixed;
+    bottom: 0;
+    right: 40px;
+    /* adjust distance from edge */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+}
+
+.email-link a {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    color: #DFB6B2;
+    text-decoration: none;
+    writing-mode: vertical-rl;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.email-link a:hover {
+    color: #AE445A;
+    transform: translateY(-5px);
+}
+
+/* optional line under email */
+.email-link::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 90px;
+    /* line length */
+    background-color: #DFB6B2;
+    margin-top: 20px;
+}
+
+.social-links {
+    position: fixed;
+    left: 40px;
+    /* distance from the left edge */
+    bottom: 0;
+    /* start from bottom */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2147483647;
+}
+
+/* vertical line below icons */
+.social-links::after {
+    content: "";
+    display: block;
+    width: 1px;
+    height: 90px;
+    /* line length */
+    background-color: #DFB6B2;
+    margin-top: 20px;
+}
+
+/* icons */
+.social-links a {
+    margin-bottom: 20px;
+    display: inline-block;
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* icon appearance */
+.social-links a img {
+    width: 20px;
+    height: 20px;
+    filter: invert(84%) sepia(14%) saturate(747%) hue-rotate(323deg) brightness(100%) contrast(95%);
+    transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+/* hover effect: float up and turn pink */
+.social-links a:hover img {
+    transform: translateY(-5px);
+    filter: invert(46%) sepia(71%) saturate(746%) hue-rotate(324deg) brightness(98%) contrast(91%);
+}
+
+
+
+.about {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    align-items: center;
+    gap: 1.5rem;
+    text-align: justify;
+    position: relative;
+    margin-bottom: 150px;
+}
+
+.about-img {
+    display: flex;
+    justify-content: center;
+    /* centers horizontally */
+    align-items: center;
+    transform: translateX(50px);
+}
+
+.about-img img {
+
+    max-width: 350px;
+    height: auto;
+    width: 100%;
+    border-radius: 5px;
+    margin-top: 45px;
+}
+
+.about-text {
+    display: flex;
+    flex-direction: column;
+    /* stack heading + paragraphs vertically */
+    justify-content: center;
+    /* vertically center inside its grid cell */
+    transform: translateX(-50px);
+    /* shifts the text slightly to the left */
+}
+
+.about-text h3 {
+    font-size: 30px;
+    color: #AE445A;
+    margin-bottom: 20px;
+}
+
+.about-text p {
+    color: #E8BCB9;
+    font-size: 15px;
+    font-weight: 100;
+    line-height: 1.4;
+    margin-bottom: 1rem;
+    max-width: 600px;
+
+
+}
+
+.skills {
+    padding: 150px 13% 80px;
+    background-color: #1D1A39;
+    color: #E8BCB9;
+    margin-bottom: 150px;
+}
+
+.skills h2 {
+    font-size: 30px;
+    color: #AE445A;
+    margin-bottom: 20px;
+}
+
+/* Grid container for all categories */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    /* 2x2 grid */
+    gap: 80px;
+    text-align: left;
+}
+
+/* Category headings */
+.skills-category h3 {
+    font-size: 15px;
+    font-family: 'Roboto Mono', monospace;
+    color: #DFB6B2;
+    font-weight: 400;
+    margin-bottom: 15px;
+}
+
+/* Badge container */
+.skills-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Individual badges */
+.badge {
+    display: inline-block;
+    padding: 8px 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #E8BCB9;
+    border: 2px solid #E8BCB9;
+    border-radius: 6px;
+    text-decoration: none;
+    background: transparent;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    ;
+}
+
+/* Hover animation */
+.badge:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 4px 4px 0 #E8BCB9, 6px 6px 0;
+}
+
+/* --- */
+/* EXPERIENCE SECTION */
+/* --- */
+
+.experience-container {
+    max-width: 800px;
+    /* Adjust this value as needed */
+    margin: 0 auto;
+    margin-bottom: 150px;
+}
+
+.experience {
+    padding: 150px 13% 80px;
+    color: #E8BCB9;
+    background-color: #1D1A39;
+    margin-bottom: 150px;
+
+}
+
+
+
+
+.experience h2 {
+    font-size: 30px;
+    color: #AE445A;
+    margin-bottom: 20px;
+}
+
+
+
+.job-section-wrapper {
+    display: flex;
+    gap: 2rem;
+    margin-top: 30px;
+}
+
+/* LEFT SIDE: Company Tabs */
+/* Update this entire section in your main.css file */
+
+/* Update this entire section in your main.css file */
+
+.job-tabs {
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+    /* We remove the border here, so the buttons don't overlap it */
+    border-left: none;
+    position: relative;
+    --bar-position: 0px;
+}
+
+/* This is the gray line that sits behind the buttons */
+.job-tabs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    height: 100%;
+    /* Make it span the full height of the container */
+    background-color: #332f50;
+}
+
+
+.tab-button {
+    background-color: transparent;
+    border: none;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    padding: 15px 20px;
+    text-align: left;
+    cursor: pointer;
+    color: #DFB6B2;
+    z-index: 1;
+    transition: color 0.3s, background-color 0.3s;
+}
+
+/* The dark background on hover and active states */
+.tab-button:hover,
+.tab-button.active {
+    background-color: #272449;
+    color: #AE445A;
+}
+
+
+/* This is the key for the sliding pink bar */
+.job-tabs::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -1px;
+    width: 4px;
+    border-radius: 2px;
+    /* KEY FIX: We now use the dynamic height from JavaScript */
+    height: var(--bar-height);
+    background-color: #AE445A;
+    z-index: 2;
+    transform: translateY(var(--bar-position));
+    transition: transform 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
+}
+
+.job-tabs::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 2px;
+    /* KEY FIX: We now use the dynamic height from JavaScript */
+    height: var(--gray-line-height);
+    background-color: #332f50;
+}
+
+
+/* RIGHT SIDE: Job Details */
+.job-details {
+    flex: 1;
+    position: relative;
+    /* This is crucial for absolute positioning to work */
+    min-height: 250px;
+    /* Adjust this value to fit your tallest content block */
+}
+
+/* All panels are now on top of each other and invisible by default */
+.job-panel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+/* This will be applied to the active content */
+.job-panel.active {
+    opacity: 1;
+}
+
+.job-details h3 {
+    font-size: 20px;
+    color: #DFB6B2;
+    margin-bottom: 5px;
+    font-weight: 450;
+    
+}
+
+.job-details h3 span {
+    color: #AE445A;
+    font-weight: 600;
+}
+
+.job-details .dates {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    color: #AE445A;
+    margin-bottom: 20px;
+}
+
+.job-details ul {
+    list-style: none;
+    padding: 0;
+}
+
+.job-details li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 15px;
+    font-family: 'Roboto Mono', monospace;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.job-details li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: #AE445A;
+    font-size: 20px;
+    line-height: 1;
+    transform: translateY(-2px);
+}
+
+.footer {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.footer-text {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 12px;
+    color: #DFB6B2;
+    transition: color 0.3s ease;
+}
+
+.footer-text:hover {
+    color: #AE445A;
+    cursor: pointer;
+}
+
+/* Responsive: stack vertically on small screens */
+@media screen and (max-width: 768px) {
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+@keyframes slideBottom {
+    0% {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
+
+@keyframes slideTop {
+    0% {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
